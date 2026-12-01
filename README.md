@@ -371,7 +371,7 @@ Browse the full catalog at [codespar.dev/servers](https://codespar.dev/servers).
 | **[BCRA](packages/argentina/bcra)** | 16 | `@codespar/mcp-bcra` | No auth |
 | **[Payway](packages/argentina/payway)** | 6 | `@codespar/mcp-payway` | API Key |
 
-### 🇨🇴 Colombia (8 servers)
+### 🇨🇴 Colombia (9 servers)
 
 | Server | Tools | npm | Auth |
 |---|---|---|---|
@@ -380,6 +380,7 @@ Browse the full catalog at [codespar.dev/servers](https://codespar.dev/servers).
 | **[Alegra](packages/colombia/alegra)** | 20 | `@codespar/mcp-alegra` | API Key |
 | **[Coordinadora](packages/colombia/coordinadora)** <sub>alpha</sub> | 19 | `@codespar/mcp-coordinadora` | API Key |
 | **[Nequi](packages/colombia/nequi)** <sub>alpha</sub> | 16 | `@codespar/mcp-nequi` | OAuth2 |
+| **[Envia](packages/colombia/envia)** | 9 | `@codespar/mcp-envia` | API Key |
 | **[Cobre](packages/colombia/cobre)** | 8 | `@codespar/mcp-cobre` | API Key |
 | **[ePayco](packages/colombia/epayco)** | 8 | `@codespar/mcp-epayco` | API Key |
 | **[Bold](packages/colombia/bold-co)** | 7 | `@codespar/mcp-bold-co` | API Key |
