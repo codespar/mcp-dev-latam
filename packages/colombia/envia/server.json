@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.codespar/mcp-envia",
+  "description": "Envia.com — multi-carrier shipping with Colombian carriers and DANE city lookup",
+  "repository": {
+    "url": "https://github.com/codespar/mcp-dev-latam",
+    "source": "github",
+    "subfolder": "packages/colombia/envia"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@codespar/mcp-envia",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "ENVIA_API_TOKEN",
+          "description": "API token for Envia (sandbox and production tokens differ)",
+          "isRequired": true,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "ENVIA_SANDBOX",
+          "description": "Set to \"true\" to use Envia's sandbox hosts",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        }
+      ]
+    }
+  ],
+  "provider": {
+    "homepage": "https://envia.com",
+    "logoUrl": "https://logo.clearbit.com/envia.com",
+    "logoFallback": "https://www.google.com/s2/favicons?domain=envia.com&sz=128",
+    "docsUrl": "https://docs.envia.com",
+    "sandbox": {
+      "available": true
+    }
+  }
+}

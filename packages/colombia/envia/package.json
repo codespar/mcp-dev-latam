@@ -1,0 +1,37 @@
+{
+  "name": "@codespar/mcp-envia",
+  "version": "0.1.0",
+  "description": "MCP server for Envia.com — multi-carrier shipping with Colombian carriers (Servientrega, Coordinadora, Interrapidísimo, TCC)",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "mcp-envia": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "envia",
+    "shipping",
+    "colombia",
+    "servientrega",
+    "coordinadora",
+    "interrapidisimo",
+    "tcc",
+    "dane",
+    "mcp"
+  ],
+  "mcpName": "io.github.codespar/mcp-envia"
+}
