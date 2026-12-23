@@ -1,0 +1,35 @@
+{
+  "name": "@codespar/mcp-nano",
+  "version": "0.1.0",
+  "description": "MCP server for Nano (XNO) — feeless, instant payments to the merchant's own address: payment requests, payment checks, balances and history over a public node",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "mcp-nano": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "nano",
+    "xno",
+    "crypto",
+    "payments",
+    "feeless",
+    "remittances"
+  ],
+  "mcpName": "io.github.codespar/mcp-nano"
+}

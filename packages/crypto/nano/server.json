@@ -1,0 +1,53 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.codespar/mcp-nano",
+  "description": "MCP server for Nano (XNO) — feeless, instant payments to the merchant's own address",
+  "repository": {
+    "url": "https://github.com/codespar/mcp-dev-latam",
+    "source": "github",
+    "subfolder": "packages/crypto/nano"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@codespar/mcp-nano",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "NANO_RPC_URL",
+          "description": "Nano node RPC endpoint (default: the public keyless node https://node.somenano.com/proxy)",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        },
+        {
+          "name": "NANO_RPC_KEY",
+          "description": "Optional key sent as the Authorization header, for nodes that require one",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "NANO_EXPLORER_URL",
+          "description": "Block explorer base used in links (default: https://nanexplorer.com/nano)",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        }
+      ]
+    }
+  ],
+  "provider": {
+    "homepage": "https://nano.org",
+    "logoUrl": "https://logo.clearbit.com/nano.org",
+    "logoFallback": "https://www.google.com/s2/favicons?domain=nano.org&sz=128",
+    "docsUrl": "https://docs.nano.org/commands/rpc-protocol/",
+    "sandbox": {
+      "available": false
+    }
+  }
+}
