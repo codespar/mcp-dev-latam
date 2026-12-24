@@ -141,6 +141,19 @@ describe("mcp-nano", () => {
     expect(r.json.matches).toHaveLength(0);
   });
 
+  it("does not count an undated pocketed receive as newer than since", async () => {
+    // node.somenano.com answered local_timestamp "0" for these pre-2019 receives (recorded 2026-12-24,
+    // Natrium donation account heights 1-67); a receivable entry has no time and still counts
+    const raw = "100644" + "0".repeat(27);
+    node({ account_history: { history: [receive(SEND_B, raw, 0)] }, receivable: { blocks: "" } });
+    const old = await call("check_payment", { address: GENESIS, amount_raw: raw, since: 1_700_000_000 });
+    expect(old.json.paid).toBe(false);
+
+    node({ account_history: { history: [receive(SEND_B, raw, 0)] }, receivable: { blocks: { [SEND_A]: { amount: raw, source: GENESIS } } } });
+    const pending = await call("check_payment", { address: GENESIS, amount_raw: raw, since: 1_700_000_000 });
+    expect(pending.json.matches.map((m: any) => m.send_hash)).toEqual([SEND_A]);
+  });
+
   it("sends JSON RPC to the configured node", async () => {
     node({ account_balance: { balance: "1000000000000000000000000000000", receivable: "0" } });
     const r = await call("get_account_balance", { address: GENESIS });

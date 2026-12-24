@@ -256,8 +256,13 @@ export async function incomingTransfers(address: string, count: number): Promise
 export async function checkPayment(address: string, amountRaw: string, since?: number, count = 100) {
   if (!/^\d+$/.test(amountRaw)) throw new Error(`Invalid raw amount: ${amountRaw}`);
   const wanted = BigInt(amountRaw).toString();
+  // A pocketed receive with local_timestamp 0 is older than the node's own records (some public
+  // nodes answer 0 for pre-2019 blocks), so it cannot be newer than `since`. A receivable entry
+  // has no time of its own and still counts.
   const matches = (await incomingTransfers(address, count)).filter(
-    (t) => t.amount_raw === wanted && !(since && t.local_timestamp > 0 && t.local_timestamp < since),
+    (t) =>
+      t.amount_raw === wanted &&
+      !(since && (t.pocketed || t.local_timestamp > 0) && t.local_timestamp < since),
   );
   return {
     paid: matches.length > 0,
