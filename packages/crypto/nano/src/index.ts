@@ -221,7 +221,14 @@ interface Incoming {
  */
 export async function incomingTransfers(address: string, count: number): Promise<Incoming[]> {
   const out = new Map<string, Incoming>();
-  const history = await nanoRpc({ action: "account_history", account: address, count: String(count), raw: true });
+  // An account that has never received a block answers "Account not found" on some nodes
+  // (others "history": ""): it has no pocketed receives, and its first payment is still receivable.
+  const history = await nanoRpc({ action: "account_history", account: address, count: String(count), raw: true }).catch(
+    (err: unknown) => {
+      if (err instanceof Error && err.message === "Nano RPC error: Account not found") return { history: "" };
+      throw err;
+    },
+  );
   for (const block of Array.isArray(history?.history) ? history.history : []) {
     if ((block.subtype || block.type) !== "receive" || block.confirmed === "false" || !HASH_RE.test(block.link || "")) continue;
     out.set(block.link.toUpperCase(), {

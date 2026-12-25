@@ -132,6 +132,23 @@ describe("mcp-nano", () => {
     expect(after.json.matches[0].explorer).toBe(`https://nanexplorer.com/nano/blocks/${SEND_A}`);
   });
 
+  it("finds a receivable payment to an account that was never opened", async () => {
+    // rainstorm.city answers account_history this way for an account with no blocks
+    const raw = "500000000000000000000000000000";
+    node({ account_history: { error: "Account not found" }, receivable: { blocks: { [SEND_A]: { amount: raw, source: GENESIS } } } });
+    const r = await call("check_payment", { address: GENESIS, amount_raw: raw });
+    expect(r.isError).toBe(false);
+    expect(r.json.paid).toBe(true);
+    expect(r.json.matches[0].send_hash).toBe(SEND_A);
+  });
+
+  it("still reports any other node error from account_history", async () => {
+    node({ account_history: { error: "Bad account number" }, receivable: { blocks: "" } });
+    const r = await call("check_payment", { address: GENESIS, amount_raw: "1" });
+    expect(r.isError).toBe(true);
+    expect(r.text).toContain("Bad account number");
+  });
+
   it("does not match a different amount, an older or an unconfirmed transfer", async () => {
     const raw = "2500234" + "0".repeat(24);
     node({
