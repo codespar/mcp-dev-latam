@@ -192,9 +192,9 @@ function requireAddress(address: unknown): string {
  */
 export function paymentRequest(address: string, amountXno: string, reference?: number) {
   const raw = BigInt(xnoToRaw(amountXno));
+  if (raw <= 0n) throw new Error(`The price must be above zero: ${amountXno}`);
   const milli = MICRO_XNO * 1000n;
-  let base = ((raw + milli - 1n) / milli) * milli;
-  if (base === 0n) base = milli;
+  const base = ((raw + milli - 1n) / milli) * milli;
   const suffix = reference === undefined ? 0n : BigInt(Math.abs(Math.trunc(Number(reference))) % 1000);
   const amountRaw = (base + suffix * MICRO_XNO).toString();
   return {

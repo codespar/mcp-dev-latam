@@ -103,6 +103,14 @@ describe("mcp-nano", () => {
     expect(mockFetch).not.toHaveBeenCalled();
   });
 
+  it("refuses a zero price and rounds a 31-digit raw price up exactly", () => {
+    expect(() => mod.paymentRequest(GENESIS, "0")).toThrow();
+    expect(() => mod.paymentRequest(GENESIS, "0.000")).toThrow();
+    // 1234567890123456789012345678901 raw (above 2^53) rounds up to 1.235 XNO
+    const r = mod.paymentRequest(GENESIS, mod.rawToXno("1234567890123456789012345678901"), 42);
+    expect(r.amount_raw).toBe("1235042" + "0".repeat(24));
+  });
+
   it("refuses a bad address before calling the node", async () => {
     const r = await call("get_account_balance", { address: GENESIS.replace(/3$/, "4") });
     expect(r.isError).toBe(true);
