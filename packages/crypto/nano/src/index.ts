@@ -230,7 +230,7 @@ export async function incomingTransfers(address: string, count: number): Promise
     },
   );
   for (const block of Array.isArray(history?.history) ? history.history : []) {
-    if ((block.subtype || block.type) !== "receive" || block.confirmed === "false" || !HASH_RE.test(block.link || "")) continue;
+    if ((block.subtype || block.type) !== "receive" || String(block.confirmed) === "false" || !HASH_RE.test(block.link || "")) continue;
     out.set(block.link.toUpperCase(), {
       send_hash: block.link.toUpperCase(),
       amount_raw: String(block.amount),

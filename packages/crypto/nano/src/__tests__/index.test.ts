@@ -166,6 +166,17 @@ describe("mcp-nano", () => {
     expect(r.json.matches).toHaveLength(0);
   });
 
+  it("does not match a receive a proxy reports unconfirmed as the JSON boolean false", async () => {
+    // A node answers confirmed as the string "false"; some RPC proxies turn it into a boolean.
+    const raw = "2500234" + "0".repeat(24);
+    node({
+      account_history: { history: [{ ...receive(SEND_A, raw, 1_800_000_000), confirmed: false }] },
+      receivable: { blocks: "" },
+    });
+    const r = await call("check_payment", { address: GENESIS, amount_raw: raw, since: 1_700_000_000 });
+    expect(r.json.paid).toBe(false);
+  });
+
   it("does not count an undated pocketed receive as newer than since", async () => {
     // node.somenano.com answered local_timestamp "0" for these pre-2019 receives (recorded 2026-12-24,
     // Natrium donation account heights 1-67); a receivable entry has no time and still counts
