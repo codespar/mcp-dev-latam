@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 
 /**
- * MCP Server for Nano (XNO) — feeless, instant payments straight to a merchant's own address.
+ * MCP Server for Nano (XNO) — feeless payments straight to a merchant's own address.
  *
- * Nano has no transaction fee and a transfer is confirmed in about a second, which makes it a
- * fit for small cross-border payments where card and wire fees dominate. The server talks to any
- * Nano node over its JSON RPC; the default is a public, keyless node, and nothing here ever holds
- * a seed or private key: it reads the ledger and builds payment requests, it cannot spend.
+ * Nano has no transaction fee, which makes it a fit for small cross-border payments where card
+ * and wire fees dominate. The server talks to any Nano node over its JSON RPC; the default is a
+ * public, keyless node, and nothing here ever holds a seed or private key: it reads the ledger and
+ * builds payment requests, it cannot spend.
  *
  * Tools:
  * Ledger (read-only):

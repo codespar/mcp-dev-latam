@@ -1,11 +1,11 @@
 # @codespar/mcp-nano
 
-> MCP server for **Nano (XNO)** — feeless, instant payments straight to a merchant's own address: payment requests, payment checks, balances and history
+> MCP server for **Nano (XNO)** — feeless payments straight to a merchant's own address: payment requests, payment checks, balances and history
 
 [![npm](https://img.shields.io/npm/v/@codespar/mcp-nano)](https://www.npmjs.com/package/@codespar/mcp-nano)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-Nano transfers carry no network fee and confirm in about a second, so a R$ 5 or MX$ 50 payment arrives whole, across borders, without a processor in between. This server lets an agent quote an order in XNO, hand the buyer a `nano:` link, and confirm the payment on the ledger. It only **reads** the ledger and **builds** requests: it never holds a seed or private key and cannot move funds.
+Nano transfers carry no network fee, so a R$ 5 or MX$ 50 payment arrives whole, across borders, without a processor in between. This server lets an agent quote an order in XNO, hand the buyer a `nano:` link, and confirm the payment on the ledger. It only **reads** the ledger and **builds** requests: it never holds a seed or private key and cannot move funds.
 
 ## Quick Start
 

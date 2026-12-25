@@ -1,7 +1,7 @@
 {
   "name": "@codespar/mcp-nano",
   "version": "0.1.0",
-  "description": "MCP server for Nano (XNO) — feeless, instant payments to the merchant's own address: payment requests, payment checks, balances and history over a public node",
+  "description": "MCP server for Nano (XNO) — feeless payments to the merchant's own address: payment requests, payment checks, balances and history over a public node",
   "type": "module",
   "main": "./dist/index.js",
   "bin": {
