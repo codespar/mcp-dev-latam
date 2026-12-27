@@ -43,9 +43,15 @@ import {
 const ACCESS_TOKEN = process.env.MERCADO_PAGO_ACCESS_TOKEN || "";
 const BASE_URL = process.env.MERCADO_PAGO_BASE_URL || "https://api.mercadopago.com";
 
-async function mpRequest(method: string, path: string, body?: unknown): Promise<unknown> {
+async function mpRequest(
+  method: string,
+  path: string,
+  body?: unknown,
+  idempotencyKey?: string,
+): Promise<unknown> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (ACCESS_TOKEN) headers["Authorization"] = `Bearer ${ACCESS_TOKEN}`;
+  if (idempotencyKey) headers["X-Idempotency-Key"] = idempotencyKey;
 
   const res = await fetch(`${BASE_URL}${path}`, {
     method,
@@ -60,6 +66,20 @@ async function mpRequest(method: string, path: string, body?: unknown): Promise<
   if (!text) return { status: res.status };
   try { return JSON.parse(text); } catch { return { status: res.status, body: text }; }
 }
+
+// Mercado Pago lists X-Idempotency-Key as required for payments and refunds. The
+// agent should choose the key, so that repeating a call that got no answer can't
+// charge or refund twice. A caller that leaves it out still gets a valid header,
+// but no protection when it repeats the call.
+function idempotencyKeyFor(args: any): string {
+  return args?.idempotency_key ? String(args.idempotency_key) : crypto.randomUUID();
+}
+
+const IDEMPOTENCY_KEY_PROPERTY = {
+  type: "string",
+  description:
+    "Unique key for this operation (UUID recommended). If a call times out or gets no answer, repeat it with the same key so it can't happen twice. Use a new key for a new operation.",
+};
 
 async function mpFormRequest(path: string, form: Record<string, string>): Promise<unknown> {
   const params = new URLSearchParams();
@@ -122,8 +142,9 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
           payer_email: { type: "string", description: "Payer email address" },
           installments: { type: "number", description: "Number of installments (default 1)" },
           token: { type: "string", description: "Card token (for credit card payments)" },
+          idempotency_key: IDEMPOTENCY_KEY_PROPERTY,
         },
-        required: ["amount", "description", "payment_method_id", "payer_email"],
+        required: ["amount", "description", "payment_method_id", "payer_email", "idempotency_key"],
       },
     },
     {
@@ -159,8 +180,9 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
         properties: {
           paymentId: { type: "string", description: "Payment ID to refund" },
           amount: { type: "number", description: "Refund amount (omit for full refund)" },
+          idempotency_key: IDEMPOTENCY_KEY_PROPERTY,
         },
-        required: ["paymentId"],
+        required: ["paymentId", "idempotency_key"],
       },
     },
     {
@@ -248,8 +270,9 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
           payer_first_name: { type: "string", description: "Payer first name" },
           payer_last_name: { type: "string", description: "Payer last name" },
           payer_cpf: { type: "string", description: "Payer CPF (identification number)" },
+          idempotency_key: IDEMPOTENCY_KEY_PROPERTY,
         },
-        required: ["amount", "description", "payer_email"],
+        required: ["amount", "description", "payer_email", "idempotency_key"],
       },
     },
     {
@@ -628,7 +651,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request: any) => {
         };
         if (args?.installments) payload.installments = args.installments;
         if (args?.token) payload.token = args.token;
-        return { content: [{ type: "text", text: JSON.stringify(await mpRequest("POST", "/v1/payments", payload), null, 2) }] };
+        return { content: [{ type: "text", text: JSON.stringify(await mpRequest("POST", "/v1/payments", payload, idempotencyKeyFor(args)), null, 2) }] };
       }
       case "get_payment":
         return { content: [{ type: "text", text: JSON.stringify(await mpRequest("GET", `/v1/payments/${args?.paymentId}`), null, 2) }] };
@@ -645,7 +668,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request: any) => {
       }
       case "create_refund": {
         const body = args?.amount ? { amount: args.amount } : undefined;
-        return { content: [{ type: "text", text: JSON.stringify(await mpRequest("POST", `/v1/payments/${args?.paymentId}/refunds`, body), null, 2) }] };
+        return { content: [{ type: "text", text: JSON.stringify(await mpRequest("POST", `/v1/payments/${args?.paymentId}/refunds`, body, idempotencyKeyFor(args)), null, 2) }] };
       }
       case "create_preference":
         return { content: [{ type: "text", text: JSON.stringify(await mpRequest("POST", "/checkout/preferences", {
@@ -684,7 +707,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request: any) => {
         if (args?.payer_cpf) {
           payload.payer.identification = { type: "CPF", number: args.payer_cpf };
         }
-        return { content: [{ type: "text", text: JSON.stringify(await mpRequest("POST", "/v1/payments", payload), null, 2) }] };
+        return { content: [{ type: "text", text: JSON.stringify(await mpRequest("POST", "/v1/payments", payload, idempotencyKeyFor(args)), null, 2) }] };
       }
       case "get_merchant_order":
         return { content: [{ type: "text", text: JSON.stringify(await mpRequest("GET", `/merchant_orders/${args?.orderId}`), null, 2) }] };
