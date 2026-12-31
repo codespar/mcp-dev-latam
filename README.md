@@ -345,11 +345,12 @@ Browse the full catalog at [codespar.dev/servers](https://codespar.dev/servers).
 | **[Konduto](packages/fraud/konduto)** <sub>alpha</sub> | 18 | `@codespar/mcp-konduto` | API Key |
 | **[Legiti](packages/fraud/legiti)** <sub>alpha</sub> <sub>deprecated: no live endpoint</sub> | 18 | `@codespar/mcp-legiti` | API Key |
 
-### 🪙 Crypto / Stablecoins (10 servers)
+### 🪙 Crypto / Stablecoins (11 servers)
 
 | Server | Tools | npm | Auth |
 |---|---|---|---|
 | **[Circle](packages/crypto/circle)** | 23 | `@codespar/mcp-circle` | API Key |
+| **[Bitpont](packages/crypto/bitpont)** | 8 | `@codespar/mcp-bitpont` | None |
 | **[Foxbit](packages/crypto/foxbit)** | 21 | `@codespar/mcp-foxbit` | API Key |
 | **[Bitso](packages/crypto/bitso)** | 20 | `@codespar/mcp-bitso` | API Key |
 | **[Mercado Bitcoin](packages/crypto/mercado-bitcoin)** | 20 | `@codespar/mcp-mercado-bitcoin` | API Key |
