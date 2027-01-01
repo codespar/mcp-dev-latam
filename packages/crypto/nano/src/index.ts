@@ -18,7 +18,7 @@
  * - validate_address, convert_units
  *
  * Environment:
- *   NANO_RPC_URL — Nano node RPC endpoint (default: https://node.somenano.com/proxy, keyless)
+ *   NANO_RPC_URL — Nano node RPC endpoint (default: https://rainstorm.city/api, keyless)
  *   NANO_RPC_KEY — optional key, sent as the Authorization header, for nodes that require one
  *   NANO_EXPLORER_URL — block explorer base used in links (default: https://nanexplorer.com/nano)
  */
@@ -32,7 +32,7 @@ import {
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 
-const RPC_URL = process.env.NANO_RPC_URL || "https://node.somenano.com/proxy";
+const RPC_URL = process.env.NANO_RPC_URL || "https://rainstorm.city/api";
 const RPC_KEY = process.env.NANO_RPC_KEY || "";
 const EXPLORER_URL = (process.env.NANO_EXPLORER_URL || "https://nanexplorer.com/nano").replace(/\/+$/, "");
 

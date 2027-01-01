@@ -24,7 +24,7 @@ Add to `~/.config/claude/claude_desktop_config.json`:
 }
 ```
 
-No credentials needed: the default node is the public, keyless `https://node.somenano.com/proxy`.
+No credentials needed: the default node is the public, keyless `https://rainstorm.city/api`.
 
 ### Claude Code
 
@@ -78,7 +78,7 @@ None for the default public node. If you run your own node (`nano_node`) or use 
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `NANO_RPC_URL` | No | Node RPC endpoint (default `https://node.somenano.com/proxy`) |
+| `NANO_RPC_URL` | No | Node RPC endpoint (default `https://rainstorm.city/api`) |
 | `NANO_RPC_KEY` | No | Key sent as the `Authorization` header, for nodes that require one |
 | `NANO_EXPLORER_URL` | No | Explorer base for links (default `https://nanexplorer.com/nano`) |
 

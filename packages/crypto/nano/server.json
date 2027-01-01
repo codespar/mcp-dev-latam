@@ -19,7 +19,7 @@
       "environmentVariables": [
         {
           "name": "NANO_RPC_URL",
-          "description": "Nano node RPC endpoint (default: the public keyless node https://node.somenano.com/proxy)",
+          "description": "Nano node RPC endpoint (default: the public keyless node https://rainstorm.city/api)",
           "isRequired": false,
           "format": "string",
           "isSecret": false

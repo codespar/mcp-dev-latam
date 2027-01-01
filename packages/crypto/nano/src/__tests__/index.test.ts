@@ -195,7 +195,7 @@ describe("mcp-nano", () => {
     const r = await call("get_account_balance", { address: GENESIS });
     expect(r.json).toMatchObject({ balance_xno: "1", receivable_xno: "0" });
     const [url, init] = mockFetch.mock.calls[0];
-    expect(url).toBe("https://node.somenano.com/proxy");
+    expect(url).toBe("https://rainstorm.city/api");
     expect(init.method).toBe("POST");
     expect(JSON.parse(init.body)).toMatchObject({ action: "account_balance", account: GENESIS });
   });
