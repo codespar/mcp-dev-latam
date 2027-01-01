@@ -345,7 +345,7 @@ Browse the full catalog at [codespar.dev/servers](https://codespar.dev/servers).
 | **[Konduto](packages/fraud/konduto)** <sub>alpha</sub> | 18 | `@codespar/mcp-konduto` | API Key |
 | **[Legiti](packages/fraud/legiti)** <sub>alpha</sub> <sub>deprecated: no live endpoint</sub> | 18 | `@codespar/mcp-legiti` | API Key |
 
-### 🪙 Crypto / Stablecoins (10 servers)
+### 🪙 Crypto / Stablecoins (11 servers)
 
 | Server | Tools | npm | Auth |
 |---|---|---|---|
@@ -358,6 +358,7 @@ Browse the full catalog at [codespar.dev/servers](https://codespar.dev/servers).
 | **[Coinbase Commerce](packages/crypto/coinbase-commerce)** | 18 | `@codespar/mcp-coinbase-commerce` | API Key |
 | **[Transak](packages/crypto/transak)** <sub>alpha</sub> | 18 | `@codespar/mcp-transak` | API Key |
 | **[Coinbase CDP](packages/crypto/coinbase-cdp)** | 15 | `@codespar/mcp-coinbase-cdp` | API Key |
+| **[Nano (XNO)](packages/crypto/nano)** | 10 | `@codespar/mcp-nano` | No auth |
 | **[x402](packages/crypto/x402)** <sub>deprecated: no live endpoint</sub> | 10 | `@codespar/mcp-x402` | API Key |
 
 ### 🇦🇷 Argentina (6 servers)
