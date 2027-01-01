@@ -127,3 +127,19 @@ it.each([
   expect((await client.callTool({ name, arguments: args })).isError).toBe(true);
   expect(fetchMock).not.toHaveBeenCalled();
 });
+
+it.each([{ expiresAt: 1 }, { isPartial: true }, { partial: true }, { stale: true }, { expired: true }])(
+  "rejects a stale or partial swap wrapper %j", async override => {
+    fetchMock.mockResolvedValueOnce(reply({ ...override, workspace: "/swap/sol/usdc/", quote: fixture }));
+    const result = await client.callTool({ name: "quote_sol_swap", arguments: { sell: "SOL", amount: "0.01" } });
+    expect(result.isError).toBe(true);
+  },
+);
+
+it("uses the earliest explicit bridge deadline and rejects expired envelopes", async () => {
+  const expiresAt = Date.now() + 10000;
+  fetchMock.mockResolvedValueOnce(Response.json({ state: "available", expiresAt, data: route }));
+  expect((await call("quote_usdc_bridge", input)).validUntil).toBe(new Date(expiresAt).toISOString());
+  fetchMock.mockResolvedValueOnce(Response.json({ state: "available", expiresAt: 1, data: route }));
+  expect((await client.callTool({ name: "quote_usdc_bridge", arguments: input })).isError).toBe(true);
+});
